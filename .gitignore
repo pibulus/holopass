@@ -1,0 +1,11 @@
+node_modules
+/dist
+/build
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+.DS_Store
+.playwright-mcp
+*.log
