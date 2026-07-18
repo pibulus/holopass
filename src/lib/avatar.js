@@ -1,9 +1,9 @@
 /**
  * Avatar — deterministic cute avatar from a seed.
  *
- * Uses DiceBear (offline SVG, no network → no CSP concerns). Each card gets a
- * unique face from its seed. Renders to a data-URI so it drops straight into
- * an <img src>.
+ * Uses DiceBear (offline SVG, no network requests). Each card gets a unique
+ * face from its seed. Renders to a data-URI so it drops straight into an
+ * <img src> — note a strict CSP must allow `img-src data:` for it to show.
  */
 
 import { createAvatar } from '@dicebear/core';

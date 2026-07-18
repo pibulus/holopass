@@ -61,6 +61,13 @@ selectSkin('ada'); // → { name, palette, choices, vars, avatarStyle, varString
 buildAvatar('ada', 'thumbs'); // → data:image/svg+xml URI
 ```
 
+## CSP notes
+
+Fully offline — no fetches, no eval, no inline scripts. A strict Content-Security-Policy
+needs just two allowances: `style-src` (or `style-src-attr`) `'unsafe-inline'` for the
+skin vars on the component's inline `style` attribute, and `img-src data:` for the
+DiceBear avatar data-URI. Nothing `script-src`-shaped is required.
+
 ## Accessibility & performance
 
 - Respects `prefers-reduced-motion` (drops the parallax tilt + gyroscope).

@@ -685,12 +685,6 @@
 			font-size: 1.3rem;
 			line-height: 1.12;
 		}
-
-		.passport-qr-stamp {
-			width: 3.55rem;
-			height: 3.55rem;
-			border-radius: 0.8rem;
-		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
