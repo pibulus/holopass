@@ -82,6 +82,36 @@ const HOLO = {
 		'--holo-filter': 'brightness(1.0) contrast(1.5) saturate(1.8)',
 		'--holo-rest': '0.22',
 		'--holo-bloom': '0.5'
+	},
+	// Deep-space spectral wash, tuned dark + desaturated so the .holo-texture
+	// starfield (see TEXTURE.stars) reads as light punching through nebula
+	// rather than glitter on top of a rainbow. Adapted from pokemon-cards-css's
+	// "cosmos" rarity (color-burn'd starfield PNG + repeating spectral stripe).
+	galaxy: {
+		'--holo-c1': 'hsl(53, 65%, 55%)',
+		'--holo-c2': 'hsl(93, 56%, 45%)',
+		'--holo-c3': 'hsl(176, 54%, 44%)',
+		'--holo-c4': 'hsl(228, 59%, 50%)',
+		'--holo-c5': 'hsl(283, 60%, 50%)',
+		'--holo-c6': 'hsl(326, 59%, 46%)',
+		'--holo-angle': '82deg',
+		'--holo-size': '360% 360%',
+		'--holo-blend': 'color-burn',
+		'--holo-filter': 'brightness(1.05) contrast(1.3) saturate(0.85)',
+		'--holo-rest': '0.3',
+		'--holo-bloom': '0.46'
+	},
+	// The "amazing rare" sunpillar swirl — same six spectral stops as rainbow,
+	// but a steeper angle + saturation-blend so the pillars twist and cross
+	// instead of sweeping in parallel bands.
+	swirl: {
+		...SPECTRAL,
+		'--holo-angle': '48deg',
+		'--holo-size': '420% 820%',
+		'--holo-blend': 'saturation',
+		'--holo-filter': 'brightness(0.9) contrast(1.6) saturate(1.9)',
+		'--holo-rest': '0.3',
+		'--holo-bloom': '0.5'
 	}
 };
 
@@ -163,6 +193,17 @@ const TEXTURE = {
 		'--tx-size': '26px 26px, 17px 17px',
 		'--tx-blend': 'screen',
 		'--tx-opacity': '0.5'
+	},
+	// Pure-CSS starfield — a stack of small/offset radial-gradient dots at
+	// different tile sizes so the repeat doesn't read as a grid. Stands in for
+	// pokemon-cards-css's cosmos PNG (no binary asset needed). Pairs with
+	// HOLO.galaxy, but any holo can wear it.
+	stars: {
+		'--tx-image':
+			'radial-gradient(rgba(255,255,255,0.95) 6%, transparent 7%), radial-gradient(rgba(255,255,255,0.8) 9%, transparent 10%), radial-gradient(rgba(255,255,255,0.6) 8%, transparent 9%), radial-gradient(rgba(255,255,255,0.9) 5%, transparent 6%)',
+		'--tx-size': '3px 3px, 47px 47px, 31px 31px, 19px 19px',
+		'--tx-blend': 'screen',
+		'--tx-opacity': '0.6'
 	}
 };
 
@@ -204,7 +245,8 @@ export const NAMED_SKINS = {
 	vibrant: { holo: 'rainbow', frame: 'soft', texture: 'sparkle', type: 'display', avatar: 'thumbs' },
 	neonBrut: { holo: 'rainbow', frame: 'chunky', texture: 'halftone', type: 'display', avatar: 'thumbs' },
 	hacker: { holo: 'oily', frame: 'terminal', texture: 'scanlines', type: 'mono', avatar: 'bottts' },
-	unicorn: { holo: 'pearl', frame: 'hairline', texture: 'none', type: 'airy', avatar: 'adventurer' }
+	unicorn: { holo: 'pearl', frame: 'hairline', texture: 'none', type: 'airy', avatar: 'adventurer' },
+	nebula: { holo: 'galaxy', frame: 'terminal', texture: 'stars', type: 'mono', avatar: 'bottts' }
 };
 
 const AXIS_KEYS = {

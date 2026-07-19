@@ -23,6 +23,8 @@ Built with Svelte 5. Self-contained CSS (no Tailwind needed). Offline avatars vi
 
 Everything is **deterministic from the `seed`** — same seed, same card, every time. So a user's card is _theirs_. Under the hood the look is decomposed into independent **axes** (holo · frame · texture · type · avatar · palette); each is picked independently from the seed, so a handful of small definitions multiply into thousands of unique combinations.
 
+The HOLO axis has six foil techniques: `rainbow` · `oily` · `pearl` · `prismatic` · `galaxy` · `swirl`. `galaxy` pairs naturally with the `stars` texture (a pure-CSS starfield — no image asset) for a cosmos/nebula look; the `nebula` named skin bundles both.
+
 ## Props
 
 | Prop      | Type      | Default | Notes                                                              |
@@ -33,7 +35,7 @@ Everything is **deterministic from the `seed`** — same seed, same card, every 
 | `kicker`  | `string`  | `''`    | Small label above the name.                                        |
 | `label`   | `string`  | `''`    | Small label above the id.                                          |
 | `tagline` | `string`  | `''`    | Optional italic flavour line.                                      |
-| `skin`    | `string`  | `''`    | Force a preset: `vibrant` · `neonBrut` · `hacker` · `unicorn`.     |
+| `skin`    | `string`  | `''`    | Force a preset: `vibrant` · `neonBrut` · `hacker` · `unicorn` · `nebula`. |
 | `avatar`  | `boolean` | `true`  | Show the generated avatar chip.                                    |
 
 ### `badge` slot

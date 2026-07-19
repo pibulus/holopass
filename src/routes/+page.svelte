@@ -1,11 +1,12 @@
 <script>
-	import { HoloCard, NAMED_SKINS, selectSkin } from '$lib/index.js';
+	import { HoloCard, NAMED_SKINS, SKIN_AXES, selectSkin } from '$lib/index.js';
 
 	const named = [
 		{ skin: 'vibrant', seed: 'ada-lovelace', name: 'Ada Lovelace', id: 'HP-0001' },
 		{ skin: 'neonBrut', seed: 'grace-hopper', name: 'Grace Hopper', id: 'HP-0002' },
 		{ skin: 'hacker', seed: 'alan-turing', name: 'Alan Turing', id: 'HP-0003' },
-		{ skin: 'unicorn', seed: 'katherine-j', name: 'Katherine Johnson', id: 'HP-0004' }
+		{ skin: 'unicorn', seed: 'katherine-j', name: 'Katherine Johnson', id: 'HP-0004' },
+		{ skin: 'nebula', seed: 'vera-rubin', name: 'Vera Rubin', id: 'HP-0005' }
 	];
 
 	// A spread of seeds → deterministic shuffle skins (real entropy).
@@ -18,6 +19,23 @@
 			id: `HP-${String(1000 + i)}`,
 			label: `${s.palette.name} · ${s.choices.holo}/${s.choices.frame}/${s.choices.type}`
 		};
+	});
+
+	// One real seed per HOLO option, found by brute-forcing selectSkin() rather
+	// than forcing choices — keeps this demo honest to how holopass actually
+	// resolves a card (skin prop only takes a NAMED_SKINS name, not raw axes).
+	const holoOptions = Object.keys(SKIN_AXES.holo);
+	const holoTour = holoOptions.map((holo) => {
+		let seed = `holo-tour-${holo}`;
+		for (let i = 0; i < 500; i += 1) {
+			const candidate = `holo-tour-${holo}-${i}`;
+			if (selectSkin(candidate).choices.holo === holo) {
+				seed = candidate;
+				break;
+			}
+		}
+		const s = selectSkin(seed);
+		return { seed, holo, label: `${s.choices.holo} · ${s.palette.name}` };
 	});
 </script>
 
@@ -55,6 +73,19 @@
 				<div class="cell">
 					<span class="tag mono">{s.label}</span>
 					<HoloCard seed={s.seed} kicker="Membership" name={s.name} label="ID" id={s.id} />
+				</div>
+			{/each}
+		</div>
+	</section>
+
+	<section>
+		<h2>Holo axis tour</h2>
+		<p class="muted">One real seed per HOLO option — every foil technique, side by side.</p>
+		<div class="grid">
+			{#each holoTour as t}
+				<div class="cell">
+					<span class="tag mono">{t.label}</span>
+					<HoloCard seed={t.seed} kicker="Membership" name="Holo Test" label="ID" id={`HP-${t.holo}`} />
 				</div>
 			{/each}
 		</div>
