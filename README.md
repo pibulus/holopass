@@ -2,6 +2,8 @@
 
 Lush, pointer-tracked **holofoil cards** for the web. Drop in a seed and a name — get a one-of-a-kind collectible card with an iridescent foil that follows the cursor (and tilts with the phone on mobile).
 
+![Live pointer-tracked holofoil tilt on vibrant and nebula HoloCards](./screenshots/tilt.gif)
+
 Built with Svelte 5. Self-contained CSS (no Tailwind needed). Offline avatars via DiceBear.
 
 ```svelte
@@ -24,6 +26,14 @@ Built with Svelte 5. Self-contained CSS (no Tailwind needed). Offline avatars vi
 Everything is **deterministic from the `seed`** — same seed, same card, every time. So a user's card is _theirs_. Under the hood the look is decomposed into independent **axes** (holo · frame · texture · type · avatar · palette); each is picked independently from the seed, so a handful of small definitions multiply into thousands of unique combinations.
 
 The HOLO axis has six foil techniques: `rainbow` · `oily` · `pearl` · `prismatic` · `galaxy` · `swirl`. `galaxy` pairs naturally with the `stars` texture (a pure-CSS starfield — no image asset) for a cosmos/nebula look; the `nebula` named skin bundles both.
+
+### Named skins
+
+![Five named holopass skins: vibrant, neonBrut, hacker, unicorn, and nebula](./screenshots/skins.png)
+
+### Six foil techniques
+
+![Side-by-side comparison of all six holo foil techniques: rainbow, oily, pearl, prismatic, galaxy, and swirl](./screenshots/holo-tour.png)
 
 ## Props
 
